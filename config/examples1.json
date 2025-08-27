@@ -1,0 +1,10 @@
+[
+  {
+    "input": "John Doe joined Google on January 5, 2020.",
+    "output": {
+      "Person": ["John Doe"],
+      "Date": ["January 5, 2020"],
+      "Organization": ["Google"]
+    }
+  }
+]

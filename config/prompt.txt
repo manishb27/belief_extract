@@ -1,0 +1,8 @@
+Extract all beliefs, teachings, or reflections about non-judgement and non-judgemental awareness from the provided meditation transcript.
+
+Guidelines:
+- Focus on statements where the teacher talks about seeing reality clearly, being free from judgement, avoiding distorted lenses, or noticing thoughts without taking them personally.
+- Include mentions of the "judging mind," "comparing mind," "fixing mind," or other related mental states if present.
+- Exclude filler speech (greetings, instructions about posture/breathing, or unrelated comments).
+- Return a JSON object with a single key "BeliefsAboutNonJudgement".
+- The value must be a list of strings, each string being a distinct belief or teaching.
