@@ -20,11 +20,14 @@ except ImportError:  # pragma: no cover
     PdfReader = None  # type: ignore
 
 
+
 PROMPT_PATH = os.path.join("config", "prompt.txt")
 EXAMPLES_PATH = os.path.join("config", "examples.json")
 
 DEFAULT_MODEL = os.getenv("OPENAI_LLM_MODEL", "gpt-4o")
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+
+# OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+OPENAI_API_KEY = None
 
 st.set_page_config(page_title="Belief Extractor", page_icon="🛕", layout="wide")
 st.title("🛕 Belief / Teaching Extractor")
@@ -196,6 +199,13 @@ def run_extraction(full_text: str, prompt: str, examples: List[Dict[str, Any]], 
 
 with st.sidebar:
     st.subheader("Configuration")
+
+    # get openai key from the user and save in the session state
+    openai_key = st.text_input("OpenAI API Key", type="password")
+    if openai_key:
+        st.session_state.openai_key = openai_key
+        OPENAI_API_KEY = openai_key
+
     prompt_text, examples_data = load_prompt_and_examples()
     show_config = st.checkbox("Show prompt & examples", value=False)
     model_id = st.text_input("Model ID", value=DEFAULT_MODEL, help="OpenAI model (chat) to use.")
