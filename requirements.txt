@@ -2,3 +2,4 @@ streamlit
 openai
 langextract
 python-dotenv
+pypdf

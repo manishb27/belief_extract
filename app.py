@@ -208,15 +208,24 @@ with st.sidebar:
 
     prompt_text, examples_data = load_prompt_and_examples()
     show_config = st.checkbox("Show prompt & examples", value=False)
-    model_id = st.text_input("Model ID", value=DEFAULT_MODEL, help="OpenAI model (chat) to use.")
+    # model_id = st.text_input("Model ID", value=DEFAULT_MODEL, help="OpenAI model (chat) to use.")
+    model_id = st.selectbox("Model", options=["gpt-4o", "gpt-4o-mini", "o4-mini-2025-04-16"], index=0, help="OpenAI model (chat) to use.")
     chunking = st.checkbox("Enable chunking", value=True, help="Chunk long documents before extraction.")
     chunk_chars = st.slider("Chunk size (chars)", 2000, 12000, 6000, 500, disabled=not chunking)
     max_preview = st.slider("Preview chars", 500, 4000, 1200, 100)
     if show_config:
-        st.markdown("**Prompt**")
-        st.code(prompt_text, language="markdown")
-        st.markdown("**Examples**")
-        st.code(json.dumps(examples_data[:2], ensure_ascii=False, indent=2) + ("\n…" if len(examples_data) > 2 else ""), language="json")
+        # st.markdown("**Prompt**")
+        # st.code(prompt_text, language="markdown")
+        # st.markdown("**Examples**")
+        # st.code(json.dumps(examples_data[:2], ensure_ascii=False, indent=2) + ("\n…" if len(examples_data) > 2 else ""), language="json")
+        # adding promt in text area which can be updated 
+        prompt = st.text_area("**Prompt**", value=prompt_text, height=200)
+
+        # adding examples in text area which can be updated
+        examples = st.text_area("**Examples**", value=json.dumps(examples_data[:2], ensure_ascii=False, indent=2) + ("\n…" if len(examples_data) > 2 else ""), height=200)
+        if examples:
+            examples_data = json.loads(examples)
+
     if not OPENAI_API_KEY:
         st.warning("OPENAI_API_KEY not set in environment.")
 
